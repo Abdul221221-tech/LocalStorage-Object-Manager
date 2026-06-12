@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOcal storage object</title>
+</head>
+<style>
+    #div{
+        
+        display: flex;
+    justify-content: center; /* horizontal */
+    align-items: center;     /* vertical */
+    min-height: 100vh;
+    gap:20px
+    }
+    #btn1{
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    background-color: rgb(151, 200, 44);
+    border-radius: 10px;
+    color: white;
+    }
+    #btn3{
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    background-color: rgb(26, 103, 122);
+    border-radius: 10px;
+    color: white;
+    }
+    #btn2{
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-bottom: 10px;
+    padding-top: 10px;
+    background-color: rgb(65, 10, 71);
+    border-radius: 10px;
+    color: white;
+    }
+    body{
+        background-color: bisque;
+    }
+</style>
+<body>
+     <div id="div">
+    <button id="btn1">Add data</button> <br> <br>
+    <button id="btn2"> Get data</button> <br>  <br>
+     <button id="btn3"> Delete data</button> <br> <br>
+     </div>
+</body>
+<script>
+    const student = {
+    name: "Abdul Waheed",
+    rollNo: "CSE2024001",
+    age: 21,
+    gender: "Male",
+    course: "B.Tech CSE (AI & ML)",
+    semester: 5,
+    cgpa: 8.2,
+    college: "Lamrin Tech Skills University"
+};
+
+console.log(student);
+
+let btn1= document.getElementById("btn1")
+let btn2= document.getElementById("btn2")
+let btn3= document.getElementById("btn3")
+
+const addTodolist=()=>{
+    localStorage.setItem("object",JSON.stringify(student))
+
+}
+const getTodolist=()=>{
+     const retrieved= JSON.parse(localStorage.getItem("object"));
+    console.log(retrieved)
+}
+
+const removeTodolist=()=>{
+    localStorage.removeItem("object")
+
+}
+btn1.addEventListener("click",()=>{
+    addTodolist();
+});
+btn2.addEventListener("click",()=>{
+    getTodolist();
+});
+btn3.addEventListener("click",()=>{
+    removeTodolist();
+});
+</script>
+</html>
